@@ -1,0 +1,5 @@
+# Columns the agent may never show in clear text (from the Data & AI Governance Toolkit classification).
+masked_columns:
+  - email
+  - first_name
+max_rows: 200

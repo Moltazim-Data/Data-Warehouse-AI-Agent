@@ -1,0 +1,6 @@
+duckdb>=1.0
+pyyaml
+mcp>=1.2
+anthropic
+openai
+pytest

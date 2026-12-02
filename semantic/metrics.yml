@@ -1,0 +1,49 @@
+# Semantic layer: one agreed definition per business metric. The agent uses these instead of writing its own SQL.
+time_dimension: month
+dimensions:
+  month: {table_column: order_month, description: calendar month (first day)}
+  channel: {table_column: channel, description: marketing channel (meta, google, tiktok, organic, email, unknown)}
+metrics:
+  revenue:
+    description: Net product revenue of paid orders after discounts, without shipping (EUR)
+    table: fct_orders
+    expression: sum(net_product_revenue_eur) filter (where is_revenue_order)
+    dimensions: [month, channel]
+  paid_orders:
+    description: Number of paid orders
+    table: fct_orders
+    expression: count(*) filter (where is_revenue_order)
+    dimensions: [month, channel]
+  avg_order_value:
+    description: Revenue per paid order (EUR)
+    table: fct_orders
+    expression: sum(net_product_revenue_eur) filter (where is_revenue_order) / nullif(count(*) filter (where is_revenue_order), 0)
+    dimensions: [month, channel]
+  gross_margin_rate:
+    description: Gross margin / revenue
+    table: fct_orders
+    expression: sum(gross_margin_eur) / nullif(sum(net_product_revenue_eur) filter (where is_revenue_order), 0)
+    dimensions: [month, channel]
+  new_customers:
+    description: Customers with their first paid order in the period
+    table: fct_orders
+    expression: count(*) filter (where is_first_order)
+    dimensions: [month, channel]
+  ad_spend:
+    description: Paid media spend (EUR) on Meta, Google, TikTok
+    table: fct_marketing_daily
+    expression: sum(spend_eur)
+    dimensions: [month, channel]
+    month_column: date_trunc('month', spend_date)::date
+  roas:
+    description: Attributed revenue / ad spend (last click)
+    table: fct_marketing_daily
+    expression: sum(revenue_eur) / nullif(sum(spend_eur), 0)
+    dimensions: [month, channel]
+    month_column: date_trunc('month', spend_date)::date
+  cac:
+    description: Ad spend per new customer acquired by the channel (EUR)
+    table: fct_marketing_daily
+    expression: sum(spend_eur) / nullif(sum(new_customers), 0)
+    dimensions: [month, channel]
+    month_column: date_trunc('month', spend_date)::date
