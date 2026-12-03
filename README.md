@@ -4,7 +4,7 @@
 
 > Practice project: an AI agent that answers business questions – *"What was our ROAS per channel in Q4 2025?"*, *"Wie hoch war der Umsatz im Dezember?"* – directly from a data warehouse, **safely**: read-only tools, PII pseudonymised, agreed metric definitions and an evaluation set. The tools are exposed as an **MCP server**, so Claude Desktop, Cursor or VS Code can use them too.
 
-It sits on top of my other projects: the data comes from the [dbt e-commerce data warehouse](https://github.com/Moltazim-Data/dbt-ecommerce-data-warehouse) (marts exported to Parquet), and the PII policy comes from the [Data & AI Governance Toolkit](https://github.com/Moltazim-Data/data-ai-governance-toolkit).
+It sits on top of my other projects: the data comes from the [dbt e-commerce data warehouse](https://github.com/Moltazim-Data/dbt-Ecommerce-Data-Warehouse) (marts exported to Parquet), and the PII policy comes from the [Data & AI Governance Toolkit](https://github.com/Moltazim-Data/Data-AI-Governance-Toolkit).
 
 ## Architecture
 ```mermaid
