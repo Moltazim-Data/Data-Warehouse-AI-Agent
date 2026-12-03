@@ -1,6 +1,6 @@
 # Data Warehouse AI Agent (MCP server + tool-calling agent)
 
-[![tests](https://github.com/Moltazim-Data/data-warehouse-ai-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Moltazim-Data/data-warehouse-ai-agent/actions/workflows/tests.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+[![tests](https://github.com/Moltazim-Data/Data-Warehouse-AI-Agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Moltazim-Data/Data-Warehouse-AI-Agent/actions/workflows/tests.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 > Practice project: an AI agent that answers business questions – *"What was our ROAS per channel in Q4 2025?"*, *"Wie hoch war der Umsatz im Dezember?"* – directly from a data warehouse, **safely**: read-only tools, PII pseudonymised, agreed metric definitions and an evaluation set. The tools are exposed as an **MCP server**, so Claude Desktop, Cursor or VS Code can use them too.
 
