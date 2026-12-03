@@ -1,5 +1,7 @@
 # Data Warehouse AI Agent (MCP server + tool-calling agent)
 
+[![tests](https://github.com/Moltazim-Data/data-warehouse-ai-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Moltazim-Data/data-warehouse-ai-agent/actions/workflows/tests.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+
 > Practice project: an AI agent that answers business questions – *"What was our ROAS per channel in Q4 2025?"*, *"Wie hoch war der Umsatz im Dezember?"* – directly from a data warehouse, **safely**: read-only tools, PII pseudonymised, agreed metric definitions and an evaluation set. The tools are exposed as an **MCP server**, so Claude Desktop, Cursor or VS Code can use them too.
 
 It sits on top of my other projects: the data comes from the [dbt e-commerce data warehouse](https://github.com/Moltazim-Data/dbt-ecommerce-data-warehouse) (marts exported to Parquet), and the PII policy comes from the [Data & AI Governance Toolkit](https://github.com/Moltazim-Data/data-ai-governance-toolkit).
@@ -35,6 +37,8 @@ flowchart LR
 
 ⚠️ **Honest limits:** the offline planner only handles metric questions, and the evaluation set was written together with it. The Claude/OpenAI loop is implemented and its plumbing is tested with a mock model, but the published results do not include a run against a real LLM – run `AGENT_PROVIDER=anthropic python eval/run_eval.py` with your own key to get them.
 
+![Evaluation results](eval/results.png)
+
 ## Quick start
 ```bash
 pip install -r requirements.txt
@@ -61,6 +65,9 @@ roas (2025-10 – 2025-12): google 2.5874; meta 1.524; tiktok 2.0829. Definition
 More: [`docs/security.md`](docs/security.md) · [`docs/mcp_clients.md`](docs/mcp_clients.md)
 
 **Tech:** Python · DuckDB · MCP (Model Context Protocol) · Anthropic & OpenAI tool calling · YAML semantic layer · pytest
+
+## License
+MIT – see [LICENSE](LICENSE). Sample data only.
 
 ---
 
